@@ -10,484 +10,309 @@
 
 <style>
 body {
-  margin: 0;
-  font-family: 'Poppins', sans-serif;
-  background: linear-gradient(135deg, #fffaf0, #f5f5dc);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f5f5dc;
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    transition: background-image 0.5s ease-in-out;
 }
+
+/* Classes de fundo aplicadas ao BODY via JS */
+.bg-inicial { background-image: url('telainicial.jpg'); }
+.bg-geral { background-image: url('demaistelas.jpg'); }
 
 .container {
-  width: 90%;
-  max-width: 650px;
-  background: rgba(255, 253, 247, 0.95); /* Adicionado um pouco de transparência para o fundo aparecer sutilmente atrás do conteúdo */
-  border-radius: 20px;
-  padding: 30px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-  text-align: center;
-  position: relative;
-  margin: 20px 0;
+    width: 90%;
+    max-width: 650px;
+    /* Fundo branco com 90% de opacidade para leitura perfeita */
+    background: rgba(255, 255, 255, 0.9); 
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+    position: relative;
+    margin: 20px 0;
 }
 
-.tela {
-  display: none;
-}
-
-.ativa {
-  display: block;
-}
+.tela { display: none; }
+.ativa { display: block; }
 
 button {
-  width: 100%;
-  margin: 8px 0;
-  padding: 12px;
-  border-radius: 12px;
-  background: #f3e5ab;
-  color: #5d4037;
-  font-weight: 600;
-  cursor: pointer;
-  border: 2px solid #e0c97f;
-  font-size: 14px;
-  text-align: left;
+    width: 100%;
+    margin: 8px 0;
+    padding: 12px;
+    border-radius: 12px;
+    background: #f3e5ab;
+    color: #5d4037;
+    font-weight: 600;
+    cursor: pointer;
+    border: 2px solid #e0c97f;
+    font-size: 14px;
+    text-align: left;
+    transition: transform 0.2s;
 }
 
-button:hover {
-  transform: scale(1.02);
-  background: #e8d595;
-}
+button:hover { transform: scale(1.02); background: #e8d595; }
 
-.start {
-  background: #d7ccc8;
-  text-align: center;
-}
+.start { background: #d7ccc8; text-align: center; }
 
 .voltar {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  width: auto;
-  padding: 8px 15px;
-  z-index: 10;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: auto;
+    padding: 8px 15px;
 }
 
-.barra {
-  height: 8px;
-  background: #eee;
-  border-radius: 10px;
-  margin-bottom: 20px;
-}
+.barra { height: 8px; background: #eee; border-radius: 10px; margin-bottom: 20px; }
+.progresso { height: 100%; background: #8d6e63; width: 0%; border-radius: 10px; transition: width 0.3s; }
 
-.progresso {
-  height: 100%;
-  background: #bcaaa4;
-  width: 0%;
-  border-radius: 10px;
-  transition: width 0.3s ease;
-}
-
-h1, h2 {
-  color: #5d4037;
-  margin-bottom: 20px;
-}
-
-h1 {
-  font-size: 24px;
-}
-
-h2 {
-  font-size: 18px;
-}
-
-.pergunta-texto {
-  font-size: 16px;
-  margin-bottom: 15px;
-  color: #3e2723;
-}
-
-.creditos-conteudo {
-  text-align: left;
-  margin: 20px 0;
-  line-height: 1.8;
-}
+h2 { color: #5d4037; margin-bottom: 20px; font-size: 18px; }
+.pergunta-texto { font-size: 16px; margin-bottom: 15px; color: #3e2723; }
 
 .story-box {
-  background: rgba(188, 170, 164, 0.1);
-  padding: 20px;
-  border-radius: 15px;
-  margin: 20px 0;
-  text-align: left;
-  border-left: 4px solid #bcaaa4;
-  max-height: 350px;
-  overflow-y: auto;
-}
-
-.story-box p {
-  margin: 12px 0;
-  line-height: 1.6;
-}
-
-.destaque {
-  color: #8d6e63;
-  font-weight: 600;
-  font-style: italic;
+    background: rgba(188, 170, 164, 0.15);
+    padding: 20px;
+    border-radius: 15px;
+    margin: 20px 0;
+    text-align: left;
+    border-left: 4px solid #bcaaa4;
+    max-height: 350px;
+    overflow-y: auto;
 }
 
 textarea {
-  width: 100%;
-  padding: 12px;
-  border-radius: 12px;
-  border: 2px solid #e0c97f;
-  font-family: 'Poppins', sans-serif;
-  font-size: 14px;
-  resize: vertical;
-  min-height: 100px;
-  margin: 10px 0;
-  box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 2px solid #e0c97f;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100px;
+    box-sizing: border-box;
 }
-
-input {
-  width: 100%;
-  padding: 12px;
-  border-radius: 12px;
-  border: 2px solid #e0c97f;
-  font-family: 'Poppins', sans-serif;
-  font-size: 14px;
-  margin: 10px 0;
-  box-sizing: border-box;
-}
-
-/* --- NOVAS CLASSES PARA AS IMAGENS DE FUNDO --- */
-
-.fundo-inicial {
-  background-image: url('telainicial.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-.fundo-geral {
-  background-image: url('demaistelas.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
 </style>
 </head>
 
-<body>
+<body class="bg-inicial">
 
-<div id="menu" class="container tela ativa fundo-inicial">
-  <h1>🥥 O Segredo de Mani</h1>
-  <p>Uma jornada pela ciência e pela lenda indígena da mandioca</p>
-  <button class="start" onclick="iniciarJogo()">▶ Iniciar Jornada</button>
-  <button onclick="abrirCreditos()">📜 Créditos</button>
+<div id="menu" class="container tela ativa">
+    <p>Bem-vindo à jornada pela ciência e pela lenda da mandioca!</p>
+    <button class="start" onclick="iniciarJogo()">▶ Iniciar Jornada</button>
+    <button onclick="abrirCreditos()">📜 Créditos</button>
 </div>
 
-<div id="creditos" class="container tela fundo-geral">
-  <button class="voltar" onclick="voltarMenu()">⬅ Voltar</button>
-  <h1>📜 Créditos</h1>
-  <div class="creditos-conteudo">
-    <p><strong>O Segredo de Mani</strong></p>
-    <p>Jogo educativo baseado na lenda indígena da mandioca.</p>
-    <br>
-    <p><strong>Conteúdo científico:</strong> Gelatinização do amido e transformações físico-químicas</p>
-    <p><strong>Referência cultural:</strong> Lenda de Mani - povos originários do Brasil</p>
-    <br>
-    <p>🌟 <em>"Mani" significa mandioca em tupi-guarani.</em></p>
-  </div>
-  <button onclick="voltarMenu()">🏠 Voltar ao Menu</button>
+<div id="creditos" class="container tela">
+    <button class="voltar" onclick="voltarMenu()">⬅ Voltar</button>
+    <h1>📜 Créditos</h1>
+    <p><strong>O Segredo de Mani</strong> - Jogo Educativo</p>
+    <p>Ciência: Gelatinização do amido | Cultura: Lenda de Mani</p>
+    <button onclick="voltarMenu()">🏠 Voltar</button>
 </div>
 
-<div id="jogo" class="container tela fundo-geral">
-  <div class="barra">
-    <div class="progresso" id="progresso"></div>
-  </div>
+<div id="jogo" class="container tela">
+    <div class="barra"><div class="progresso" id="progresso"></div></div>
 
-  <div id="tela1" class="tela ativa">
-    <h1>🌿 A Lenda de Mani</h1>
-    <div class="story-box">
-      <p>Há muito tempo, entre os povos indígenas que habitavam o território que hoje conhecemos como Brasil, existia uma história que atravessou gerações: <strong>a história de Mani</strong>.</p>
-      <p>Conta-se que Mani era uma criança diferente, de pele muito clara, que nasceu em uma aldeia e chamou a atenção de todos. Ela cresceu cercada de cuidado e curiosidade, até que, de forma inesperada, adoeceu e faleceu ainda muito jovem.</p>
-      <p>De acordo com a tradição, ela foi enterrada dentro da própria oca. Com o passar dos dias, algo extraordinário aconteceu: <strong>nasceu uma planta desconhecida</strong>.</p>
-      <p>Ao cavarem a terra, encontraram uma raiz branca e abundante: a mandioca, que muitos acreditam significar <strong>"casa de Mani"</strong> (mani + oca).</p>
-      <p>Os povos perceberam que ela poderia ser perigosa se consumida de forma inadequada, sendo necessário observar, testar e transformar. Com o tempo, descobriram que dela era possível extrair um pó branco que, ao ser aquecido, se transformava em uma massa firme: <strong>a tapioca</strong>.</p>
-      <p class="destaque">✨ Mas como um simples pó se transforma em algo sólido com o calor? Agora é sua missão investigar esse mistério! ✨</p>
+    <div id="tela1" class="tela ativa">
+        <div class="story-box">
+            <p>Há muito tempo, existia uma história que atravessou gerações: <strong>a história de Mani</strong>.</p>
+            <p>Mani era uma criança diferente que nasceu em uma aldeia. Após seu falecimento, nasceu uma planta desconhecida em sua oca.</p>
+            <p>Ao cavarem a terra, encontraram uma raiz branca: a mandioca (<strong>"casa de Mani"</strong>).</p>
+            <p style="color:#8d6e63; font-weight:bold;">✨ Sua missão: descobrir como esse pó vira tapioca com o calor! ✨</p>
+        </div>
+        <button class="start" onclick="proximaTela()">🌱 Começar Investigação</button>
     </div>
-    <button onclick="proximaTela()">🌱 Começar Investigação Científica</button>
-  </div>
 
-  <div id="tela2" class="tela">
-    <h2>Pergunta 1 de 14</h2>
-    <p class="pergunta-texto">Por que a tapioca não apresenta coesão antes do aquecimento?</p>
-    <button onclick="responderMC(false, 1, 'Por que a tapioca não apresenta coesão antes do aquecimento?', 'Porque o ar frio da despensa contrai os grânulos', 'Porque as partículas de amido estão hidratadas, mas ainda não sofreram gelatinização; as ligações de hidrogênio entre as cadeias poliméricas permanecem rígidas e não há formação de rede viscoelástica contínua.')">A) Porque o ar frio da despensa contrai os grânulos</button>
-    <button onclick="responderMC(true, 1, 'Por que a tapioca não apresenta coesão antes do aquecimento?', 'Porque as partículas estão hidratadas mas não gelatinizadas', 'Porque as partículas de amido estão hidratadas, mas ainda não sofreram gelatinização; as ligações de hidrogênio entre as cadeias poliméricas permanecem rígidas e não há formação de rede viscoelástica contínua.')">B) Porque as partículas estão hidratadas mas não sofreram gelatinização</button>
-    <button onclick="responderMC(false, 1, 'Por que a tapioca não apresenta coesão antes do aquecimento?', 'Porque a tapioca contém cristais de gelo seco', 'Porque as partículas de amido estão hidratadas, mas ainda não sofreram gelatinização; as ligações de hidrogênio entre as cadeias poliméricas permanecem rígidas e não há formação de rede viscoelástica contínua.')">C) Porque a tapioca contém cristais de gelo seco</button>
-    <button onclick="responderMC(false, 1, 'Por que a tapioca não apresenta coesão antes do aquecimento?', 'Porque o pó está \'dormindo\'', 'Porque as partículas de amido estão hidratadas, mas ainda não sofreram gelatinização; as ligações de hidrogênio entre as cadeias poliméricas permanecem rígidas e não há formação de rede viscoelástica contínua.')">D) Porque o pó está "dormindo"</button>
-  </div>
+    <div id="tela2" class="tela">
+        <h2>Pergunta 1 de 14</h2>
+        <p class="pergunta-texto">Por que a tapioca não apresenta coesão antes do aquecimento?</p>
+        <button onclick="responderMC(false, 1, 'Por que não há coesão?', 'Ar frio', 'Falta de gelatinização')">A) Porque o ar frio contrai os grânulos</button>
+        <button onclick="responderMC(true, 1, 'Por que não há coesão?', 'Falta de gelatinização', 'Falta de gelatinização')">B) Porque as partículas não sofreram gelatinização</button>
+        <button onclick="responderMC(false, 1, 'Por que não há coesão?', 'Gelo seco', 'Falta de gelatinização')">C) Porque contém gelo seco</button>
+        <button onclick="responderMC(false, 1, 'Por que não há coesão?', 'Pó dormindo', 'Falta de gelatinização')">D) Porque o pó está "dormindo"</button>
+    </div>
 
-  <div id="tela3" class="tela">
-    <h2>Pergunta 2 de 14</h2>
-    <p class="pergunta-texto">A tapioca é formada principalmente por:</p>
-    <button onclick="responderMC(false, 2, 'A tapioca é formada principalmente por:', 'Proteínas', 'Amido')">A) Proteínas</button>
-    <button onclick="responderMC(false, 2, 'A tapioca é formada principalmente por:', 'Lipídios', 'Amido')">B) Lipídios</button>
-    <button onclick="responderMC(true, 2, 'A tapioca é formada principalmente por:', 'Amido', 'Amido')">C) Amido</button>
-    <button onclick="responderMC(false, 2, 'A tapioca é formada principalmente por:', 'Sais minerais', 'Amido')">D) Sais minerais</button>
-  </div>
+    <div id="tela3" class="tela">
+        <h2>Pergunta 2 de 14</h2>
+        <p class="pergunta-texto">A tapioca é formada principalmente por:</p>
+        <button onclick="responderMC(false, 2, 'Composição:', 'Proteínas', 'Amido')">A) Proteínas</button>
+        <button onclick="responderMC(true, 2, 'Composição:', 'Amido', 'Amido')">B) Amido</button>
+        <button onclick="responderMC(false, 2, 'Composição:', 'Lipídios', 'Amido')">C) Lipídios</button>
+    </div>
 
-  <div id="tela4" class="tela">
-    <h2>Pergunta 3 de 14</h2>
-    <p class="pergunta-texto">O amido é um tipo de:</p>
-    <textarea id="resposta3" placeholder="Digite sua resposta aqui..."></textarea>
-    <button onclick="responderAberta(3, 'O amido é um tipo de:')">Enviar resposta</button>
-  </div>
+    <div id="tela4" class="tela">
+        <h2>Pergunta 3 de 14</h2>
+        <p class="pergunta-texto">O amido é um tipo de:</p>
+        <textarea id="resposta3" placeholder="Sua resposta..."></textarea>
+        <button onclick="responderAberta(3, 'O amido é:')">Enviar</button>
+    </div>
 
-  <div id="tela5" class="tela">
-    <h2>Pergunta 4 de 14</h2>
-    <p class="pergunta-texto">Qual fator principal permite a transformação da tapioca?</p>
-    <button onclick="responderMC(false, 4, 'Qual fator principal permite a transformação?', 'Água', 'Água e calor')">A) Água</button>
-    <button onclick="responderMC(false, 4, 'Qual fator principal permite a transformação?', 'Calor', 'Água e calor')">B) Calor</button>
-    <button onclick="responderMC(true, 4, 'Qual fator principal permite a transformação?', 'Água e calor', 'Água e calor')">C) Água e calor</button>
-    <button onclick="responderMC(false, 4, 'Qual fator principal permite a transformação?', 'Pressão', 'Água e calor')">D) Pressão</button>
-  </div>
+    <div id="tela5" class="tela">
+        <h2>Pergunta 4 de 14</h2>
+        <p class="pergunta-texto">Qual fator principal permite a transformação da tapioca?</p>
+        <button onclick="responderMC(false, 4, 'Fator de transformação:', 'Água', 'Água e calor')">A) Água</button>
+        <button onclick="responderMC(true, 4, 'Fator de transformação:', 'Água e calor', 'Água e calor')">B) Água e calor</button>
+    </div>
 
-  <div id="tela6" class="tela">
-    <h2>Pergunta 5 de 14</h2>
-    <p class="pergunta-texto">O que acontece com as partículas ao aquecer?</p>
-    <textarea id="resposta5" placeholder="Descreva o que ocorre com as partículas..."></textarea>
-    <button onclick="responderAberta(5, 'O que acontece com as partículas ao aquecer?')">Enviar resposta</button>
-  </div>
+    <div id="tela6" class="tela">
+        <h2>Pergunta 5 de 14</h2>
+        <p class="pergunta-texto">O que acontece com as partículas ao aquecer?</p>
+        <textarea id="resposta5" placeholder="Descreva aqui..."></textarea>
+        <button onclick="responderAberta(5, 'Partículas ao aquecer')">Enviar</button>
+    </div>
 
-  <div id="tela7" class="tela">
-    <h2>Pergunta 6 de 14</h2>
-    <p class="pergunta-texto">O aumento da temperatura provoca:</p>
-    <button onclick="responderMC(false, 6, 'O aumento da temperatura provoca:', 'Diminuição do movimento', 'Aumento da energia cinética')">A) Diminuição do movimento</button>
-    <button onclick="responderMC(true, 6, 'O aumento da temperatura provoca:', 'Aumento da energia cinética', 'Aumento da energia cinética')">B) Aumento da energia cinética</button>
-    <button onclick="responderMC(false, 6, 'O aumento da temperatura provoca:', 'Solidificação', 'Aumento da energia cinética')">C) Solidificação</button>
-    <button onclick="responderMC(false, 6, 'O aumento da temperatura provoca:', 'Evaporação total', 'Aumento da energia cinética')">D) Evaporação total</button>
-  </div>
+    <div id="tela7" class="tela">
+        <h2>Pergunta 6 de 14</h2>
+        <p class="pergunta-texto">O aumento da temperatura provoca:</p>
+        <button onclick="responderMC(true, 6, 'Efeito da temperatura:', 'Energia cinética', 'Energia cinética')">A) Aumento da energia cinética</button>
+        <button onclick="responderMC(false, 6, 'Efeito da temperatura:', 'Solidificação', 'Energia cinética')">B) Solidificação</button>
+    </div>
 
-  <div id="tela8" class="tela">
-    <h2>Pergunta 7 de 14</h2>
-    <p class="pergunta-texto">O processo chama-se:</p>
-    <button onclick="responderMC(false, 7, 'O processo chama-se:', 'Caramelização', 'Gelatinização')">A) Caramelização</button>
-    <button onclick="responderMC(false, 7, 'O processo chama-se:', 'Fermentação', 'Gelatinização')">B) Fermentação</button>
-    <button onclick="responderMC(false, 7, 'O processo chama-se:', 'Putrefação', 'Gelatinização')">C) Putrefação</button>
-    <button onclick="responderMC(true, 7, 'O processo chama-se:', 'Gelatinização', 'Gelatinização')">D) Gelatinização</button>
-  </div>
+    <div id="tela8" class="tela">
+        <h2>Pergunta 7 de 14</h2>
+        <p class="pergunta-texto">O processo químico chama-se:</p>
+        <button onclick="responderMC(true, 7, 'Processo:', 'Gelatinização', 'Gelatinização')">A) Gelatinização</button>
+        <button onclick="responderMC(false, 7, 'Processo:', 'Fermentação', 'Gelatinização')">B) Fermentação</button>
+    </div>
 
-  <div id="tela9" class="tela">
-    <h2>Pergunta 8 de 14</h2>
-    <p class="pergunta-texto">Qual o papel da água nesse processo?</p>
-    <textarea id="resposta8" placeholder="Explique a função da água..."></textarea>
-    <button onclick="responderAberta(8, 'Qual o papel da água nesse processo?')">Enviar resposta</button>
-  </div>
+    <div id="tela9" class="tela">
+        <h2>Pergunta 8 de 14</h2>
+        <p class="pergunta-texto">Qual o papel da água nesse processo?</p>
+        <textarea id="resposta8" placeholder="Sua resposta..."></textarea>
+        <button onclick="responderAberta(8, 'Papel da água')">Enviar</button>
+    </div>
 
-  <div id="tela10" class="tela">
-    <h2>Pergunta 9 de 14</h2>
-    <p class="pergunta-texto">Durante o aquecimento, a água:</p>
-    <button onclick="responderMC(false, 9, 'Durante o aquecimento, a água:', 'Não interfere', 'Ajuda na reorganização')">A) Não interfere</button>
-    <button onclick="responderMC(true, 9, 'Durante o aquecimento, a água:', 'Ajuda na reorganização', 'Ajuda na reorganização')">B) Ajuda na reorganização</button>
-    <button onclick="responderMC(false, 9, 'Durante o aquecimento, a água:', 'Desaparece', 'Ajuda na reorganização')">C) Desaparece</button>
-    <button onclick="responderMC(false, 9, 'Durante o aquecimento, a água:', 'Impede reação', 'Ajuda na reorganização')">D) Impede reação</button>
-  </div>
+    <div id="tela10" class="tela">
+        <h2>Pergunta 9 de 14</h2>
+        <p class="pergunta-texto">Durante o aquecimento, a água:</p>
+        <button onclick="responderMC(true, 9, 'Água no calor:', 'Ajuda na reorganização', 'Ajuda na reorganização')">A) Ajuda na reorganização das moléculas</button>
+        <button onclick="responderMC(false, 9, 'Água no calor:', 'Desaparece', 'Ajuda na reorganização')">B) Desaparece totalmente</button>
+    </div>
 
-  <div id="tela11" class="tela">
-    <h2>Pergunta 10 de 14</h2>
-    <p class="pergunta-texto">Explique a gelatinização:</p>
-    <textarea id="resposta10" placeholder="Descreva o fenômeno da gelatinização..."></textarea>
-    <button onclick="responderAberta(10, 'Explique a gelatinização:')">Enviar resposta</button>
-  </div>
+    <div id="tela11" class="tela">
+        <h2>Pergunta 10 de 14</h2>
+        <p class="pergunta-texto">Explique com suas palavras a gelatinização:</p>
+        <textarea id="resposta10" placeholder="Explique aqui..."></textarea>
+        <button onclick="responderAberta(10, 'Explicação gelatinização')">Enviar</button>
+    </div>
 
-  <div id="tela12" class="tela">
-    <h2>Pergunta 11 de 14</h2>
-    <p class="pergunta-texto">O calor provoca:</p>
-    <button onclick="responderMC(true, 11, 'O calor provoca:', 'Quebra de interações', 'Quebra de interações')">A) Quebra de interações</button>
-    <button onclick="responderMC(false, 11, 'O calor provoca:', 'Criação de moléculas', 'Quebra de interações')">B) Criação de moléculas</button>
-    <button onclick="responderMC(false, 11, 'O calor provoca:', 'Congelamento', 'Quebra de interações')">C) Congelamento</button>
-    <button onclick="responderMC(false, 11, 'O calor provoca:', 'Nada', 'Quebra de interações')">D) Nada</button>
-  </div>
+    <div id="tela12" class="tela">
+        <h2>Pergunta 11 de 14</h2>
+        <p class="pergunta-texto">O calor provoca:</p>
+        <button onclick="responderMC(true, 11, 'Efeito do calor:', 'Quebra de interações', 'Quebra de interações')">A) Quebra de interações moleculares</button>
+        <button onclick="responderMC(false, 11, 'Efeito do calor:', 'Congelamento', 'Quebra de interações')">B) Congelamento</button>
+    </div>
 
-  <div id="tela13" class="tela">
-    <h2>Pergunta 12 de 14</h2>
-    <p class="pergunta-texto">Por que a tapioca fica firme?</p>
-    <textarea id="resposta12" placeholder="Explique o que causa a firmeza..."></textarea>
-    <button onclick="responderAberta(12, 'Por que a tapioca fica firme?')">Enviar resposta</button>
-  </div>
+    <div id="tela13" class="tela">
+        <h2>Pergunta 12 de 14</h2>
+        <p class="pergunta-texto">Por que a tapioca fica firme?</p>
+        <textarea id="resposta12" placeholder="Sua resposta..."></textarea>
+        <button onclick="responderAberta(12, 'Por que fica firme?')">Enviar</button>
+    </div>
 
-  <div id="tela14" class="tela">
-    <h2>Pergunta 13 de 14</h2>
-    <p class="pergunta-texto">Após esfriar, a tapioca:</p>
-    <button onclick="responderMC(false, 13, 'Após esfriar, a tapioca:', 'Volta a ser pó', 'Permanece firme')">A) Volta a ser pó</button>
-    <button onclick="responderMC(true, 13, 'Após esfriar, a tapioca:', 'Permanece firme', 'Permanece firme')">B) Permanece firme</button>
-    <button onclick="responderMC(false, 13, 'Após esfriar, a tapioca:', 'Evapora', 'Permanece firme')">C) Evapora lentamente</button>
-    <button onclick="responderMC(false, 13, 'Após esfriar, a tapioca:', 'Dissolve', 'Permanece firme')">D) Dissolve-se em água</button>
-  </div>
+    <div id="tela14" class="tela">
+        <h2>Pergunta 13 de 14</h2>
+        <p class="pergunta-texto">Após esfriar, a tapioca:</p>
+        <button onclick="responderMC(true, 13, 'Após esfriar:', 'Permanece firme', 'Permanece firme')">A) Permanece firme</button>
+        <button onclick="responderMC(false, 13, 'Após esfriar:', 'Volta a ser pó', 'Permanece firme')">B) Volta a ser pó</button>
+    </div>
 
-  <div id="tela15" class="tela">
-    <h2>Pergunta 14 de 14</h2>
-    <p class="pergunta-texto">Explique o processo completo:</p>
-    <textarea id="resposta14" placeholder="Descreva todas as etapas da transformação..."></textarea>
-    <button onclick="responderAberta(14, 'Explique o processo completo:')">Enviar resposta</button>
-  </div>
+    <div id="tela15" class="tela">
+        <h2>Pergunta 14 de 14</h2>
+        <p class="pergunta-texto">Resuma o processo completo da Mani:</p>
+        <textarea id="resposta14" placeholder="Resumo final..."></textarea>
+        <button onclick="responderAberta(14, 'Resumo completo')">Finalizar</button>
+    </div>
 
-  <div id="tela16" class="tela">
-    <h1>🎉 Investigação Concluída!</h1>
-    <p style="font-size: 22px; font-weight: bold;" id="resultado"></p>
-    <p style="margin-top: 20px;">Você desvendou os segredos científicos por trás da lenda de Mani!</p>
-    <button onclick="gerarPDF()">📄 Gerar Relatório em PDF</button>
-    <button onclick="reiniciarJogo()">🏠 Voltar ao Menu</button>
-  </div>
+    <div id="tela16" class="tela">
+        <h1>🎉 Parabéns!</h1>
+        <p id="resultado" style="font-size: 20px; font-weight: bold;"></p>
+        <button onclick="gerarPDF()">📄 Baixar Relatório</button>
+        <button onclick="location.reload()">🏠 Reiniciar Jogo</button>
+    </div>
 </div>
 
 <script>
-// VARIÁVEIS GLOBAIS
 let telaAtual = 1;
 let pontuacao = 0;
-const totalTelas = 16;
 const respostasUsuario = [];
 
-// FUNÇÕES
 function iniciarJogo() {
-  document.getElementById("menu").classList.remove("ativa");
-  document.getElementById("jogo").classList.add("ativa");
-  telaAtual = 1;
-  pontuacao = 0;
-  respostasUsuario.length = 0;
-  // Limpar os textareas
-  const textareas = document.querySelectorAll('textarea');
-  textareas.forEach(ta => ta.value = '');
-  
-  mostrarTela(1);
-  atualizarBarra();
+    document.getElementById("menu").classList.remove("ativa");
+    document.getElementById("jogo").classList.add("ativa");
+    document.body.className = "bg-geral"; // Muda fundo para demaistelas.jpg
+    mostrarTela(1);
 }
 
 function abrirCreditos() {
-  document.getElementById("menu").classList.remove("ativa");
-  document.getElementById("creditos").classList.add("ativa");
+    document.getElementById("menu").classList.remove("ativa");
+    document.getElementById("creditos").classList.add("ativa");
 }
 
 function voltarMenu() {
-  document.getElementById("creditos").classList.remove("ativa");
-  document.getElementById("jogo").classList.remove("ativa");
-  document.getElementById("menu").classList.add("ativa");
+    document.getElementById("creditos").classList.remove("ativa");
+    document.getElementById("jogo").classList.remove("ativa");
+    document.getElementById("menu").classList.add("ativa");
+    document.body.className = "bg-inicial"; // Volta para telainicial.jpg
 }
 
 function mostrarTela(id) {
-  for (let i = 1; i <= 16; i++) {
-    document.getElementById("tela" + i).classList.remove("ativa");
-  }
-  document.getElementById("tela" + id).classList.add("ativa");
+    for (let i = 1; i <= 16; i++) {
+        let t = document.getElementById("tela" + i);
+        if(t) t.classList.remove("ativa");
+    }
+    document.getElementById("tela" + id).classList.add("ativa");
+    atualizarBarra();
 }
 
 function atualizarBarra() {
-  const percent = ((telaAtual - 1) / (totalTelas - 1)) * 100;
-  document.getElementById("progresso").style.width = percent + "%";
+    const percent = ((telaAtual - 1) / 15) * 100;
+    document.getElementById("progresso").style.width = percent + "%";
 }
 
 function proximaTela() {
-  if (telaAtual < totalTelas) {
-    telaAtual++;
-    mostrarTela(telaAtual);
-    atualizarBarra();
-    
-    if (telaAtual === 16) {
-      const totalMC = 8; // apenas as de múltipla escolha contam pontos
-      document.getElementById("resultado").innerText = "Você acertou " + pontuacao + " de " + totalMC + " questões objetivas!";
+    if (telaAtual < 16) {
+        telaAtual++;
+        mostrarTela(telaAtual);
+        if(telaAtual === 16) {
+            document.getElementById("resultado").innerText = "Você acertou " + pontuacao + " questões objetivas!";
+        }
     }
-  }
 }
 
-// Função para questões de múltipla escolha
-function responderMC(correta, numPergunta, pergunta, respostaUsuario, corretaTexto) {
-  respostasUsuario.push({
-    numero: numPergunta,
-    pergunta: pergunta,
-    resposta: respostaUsuario,
-    correta: corretaTexto,
-    acertou: correta,
-    tipo: "mc"
-  });
-  
-  if (correta) pontuacao++;
-  proximaTela();
+function responderMC(correta, num, pergunta, respUsu, corretaT) {
+    respostasUsuario.push({ num, pergunta, resposta: respUsu, correta: corretaT, tipo: 'mc', acertou: correta });
+    if(correta) pontuacao++;
+    proximaTela();
 }
 
-// Função para questões abertas
-function responderAberta(numPergunta, pergunta) {
-  const textarea = document.getElementById("resposta" + numPergunta);
-  const resposta = textarea.value.trim();
-  
-  if (resposta === "") {
-    alert("Por favor, digite uma resposta antes de continuar.");
-    return;
-  }
-  
-  respostasUsuario.push({
-    numero: numPergunta,
-    pergunta: pergunta,
-    resposta: resposta,
-    correta: "-", // não se aplica
-    acertou: null,
-    tipo: "aberta"
-  });
-  
-  proximaTela();
-}
-
-function reiniciarJogo() {
-  voltarMenu();
+function responderAberta(num, pergunta) {
+    const val = document.getElementById("resposta" + num).value;
+    if(!val) return alert("Escreva algo!");
+    respostasUsuario.push({ num, pergunta, resposta: val, tipo: 'aberta' });
+    proximaTela();
 }
 
 function gerarPDF() {
-  const { jsPDF } = window.jspdf;
-  const doc = new jsPDF();
-  
-  let y = 20;
-  doc.setFontSize(16);
-  doc.text("Relatório - O Segredo de Mani", 10, y);
-  y += 10;
-  doc.setFontSize(12);
-  const totalMC = 8;
-  doc.text("Pontuação (questões objetivas): " + pontuacao + " de " + totalMC + " (" + Math.round(pontuacao/totalMC*100) + "%)", 10, y);
-  y += 15;
-  
-  respostasUsuario.forEach((r) => {
-    if (y > 270) {
-      doc.addPage();
-      y = 20;
-    }
-    doc.setFontSize(11);
-    doc.text("Pergunta " + r.numero + ": " + r.pergunta, 10, y);
-    y += 6;
-    doc.setFontSize(9);
-    
-    if (r.tipo === "mc") {
-      doc.text("Sua resposta: " + r.resposta, 10, y);
-      y += 4;
-      doc.text("Resposta correta: " + r.correta, 10, y);
-      y += 4;
-      doc.setTextColor(r.acertou ? 0 : 255, r.acertou ? 128 : 0, 0);
-      doc.text(r.acertou ? "Acertou!" : "Errou", 10, y);
-      doc.setTextColor(0, 0, 0);
-    } else {
-      doc.text("Resposta discursiva:", 10, y);
-      y += 4;
-      const linhas = doc.splitTextToSize(r.resposta, 180);
-      doc.text(linhas, 10, y);
-      y += linhas.length * 4;
-    }
-    y += 10;
-  });
-  
-  doc.save("relatorio_segredo_de_mani.pdf");
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    doc.text("Relatório: O Segredo de Mani", 10, 10);
+    let y = 20;
+    respostasUsuario.forEach(r => {
+        doc.setFontSize(10);
+        doc.text(`P${r.num}: ${r.pergunta}`, 10, y);
+        y += 7;
+        doc.text(`Resp: ${r.resposta}`, 10, y);
+        y += 10;
+        if(y > 280) { doc.addPage(); y = 20; }
+    });
+    doc.save("meu_quiz_mani.pdf");
 }
-
-// Inicializar barra
-atualizarBarra();
 </script>
-
 </body>
 </html>
